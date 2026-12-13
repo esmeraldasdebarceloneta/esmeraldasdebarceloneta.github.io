@@ -616,7 +616,7 @@ footer small{color:#77777f;display:block;margin-top:.4rem;line-height:1.7}
         <div class="reg-facts">
           <div class="reg-fact">
             <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
-            <div><b>Fecha y hora</b><span>Primer tryout: jueves, 10 de diciembre de 2026 &middot; 6:00 PM.</span></div>
+            <div><b>Fecha y hora</b><span>Segundo tryout: jueves, 17 de diciembre de 2026 &middot; 5:30 PM.</span></div>
           </div>
           <div class="reg-fact">
             <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
@@ -1039,7 +1039,7 @@ footer small{color:#77777f;display:block;margin-top:.4rem;line-height:1.7}
   if(tryoutForm){
     tryoutForm.addEventListener('submit',function(e){
       e.preventDefault();
-      var data={nombre:regClean('regNombre'),pueblo:regClean('regPueblo'),telefono:regClean('regTelefono'),posicion:regClean('regPosicion'),autoriza_fotos:regClean('regFotos')};
+      var data={nombre:regClean('regNombre'),pueblo:regClean('regPueblo'),telefono:regClean('regTelefono'),posicion:regClean('regPosicion'),autoriza_fotos:regClean('regFotos'),tryout:'tryout2'};
       var phoneDigits=data.telefono.replace(/[^0-9]/g,'');
       if(!data.nombre||!data.pueblo||!data.telefono||!data.posicion||!data.autoriza_fotos){regShow('Completa todos los campos antes de enviar el registro.',true);return}
       if(phoneDigits.length<10){regShow('Escribe un número de teléfono válido de 10 dígitos.',true);return}

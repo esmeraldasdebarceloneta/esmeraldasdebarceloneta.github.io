@@ -41,6 +41,10 @@ input:focus{outline:none; border-color:var(--dorado);}
 .posrow{display:flex; justify-content:space-between; padding:7px 2px; border-bottom:1px dashed var(--line); font-size:14px;}
 .posrow:last-child{border-bottom:none;}
 .posrow b{color:var(--dorado2);}
+.ttabs{display:flex; gap:8px; margin:4px 0 14px; flex-wrap:wrap;}
+.ttab{cursor:pointer; border:1px solid var(--line); background:var(--surface2); color:var(--muted); border-radius:999px; padding:9px 16px; font-weight:800; font-size:13px;}
+.ttab.on{background:var(--dorado2); color:#111; border-color:var(--dorado2);}
+.ttab b{font-weight:900;}
 .reg{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:14px 16px; margin-bottom:10px;}
 .reg .rh{display:flex; justify-content:space-between; align-items:flex-start; gap:10px;}
 .reg .rn{font-weight:800; font-size:16px;}
@@ -102,6 +106,10 @@ a.wa{color:var(--ok); text-decoration:none; font-weight:700;}
     </div>
     <div id="tabRegs">
     <p class="sub">Cuántas jugadoras se han registrado y el perfil de cada una.</p>
+    <div class="ttabs">
+      <button class="ttab" id="ttab1">Tryout 1 · 10 dic <b id="ttab1n"></b></button>
+      <button class="ttab on" id="ttab2">Tryout 2 · 17 dic <b id="ttab2n"></b></button>
+    </div>
     <div class="summary">
       <div class="sum"><div class="v" id="sumTotal">–</div><div class="l">Registradas</div></div>
       <div class="sum"><div class="v" id="sumFotosSi">–</div><div class="l">Autorizan fotos</div></div>
@@ -149,7 +157,7 @@ a.wa{color:var(--ok); text-decoration:none; font-weight:700;}
 </div>
 
 <script>
-const API = "https://esmeraldas-api.elvacilondelbsn.workers.dev";
+const API = "__TRYOUT_API__";
 const $ = id => document.getElementById(id);
 let ALL = [];
 
@@ -201,6 +209,8 @@ $("loginBtn").addEventListener("click", doLogin);
 $("loginPass").addEventListener("keydown", e=>{ if(e.key === "Enter") doLogin(); });
 $("logoutBtn").addEventListener("click", logout);
 $("filterTxt").addEventListener("input", renderRegs);
+$("ttab1").addEventListener("click", () => setRegTab("tryout1"));
+$("ttab2").addEventListener("click", () => setRegTab("tryout2"));
 $("ordFilterTxt").addEventListener("input", renderOrders);
 $("tabBtnRegs").addEventListener("click", () => showTab("regs"));
 $("tabBtnOrds").addEventListener("click", () => showTab("ords"));
@@ -230,25 +240,41 @@ async function loadRegs(){
     const d = await api("/api/admin/tryouts");
     if(!d.ok) throw new Error("err");
     ALL = d.registrations || [];
-    $("sumTotal").textContent = d.total;
-    $("sumFotosSi").textContent = d.photosYes;
-    $("sumFotosNo").textContent = d.photosNo;
-    const pos = d.byPosition || {};
-    const keys = Object.keys(pos).sort((a,b)=>pos[b]-pos[a]);
-    $("posList").innerHTML = keys.length
-      ? keys.map(k=>'<div class="posrow"><span>'+esc(k)+'</span><b>'+pos[k]+'</b></div>').join("")
-      : '<div class="empty">Todavía no hay registros.</div>';
-    renderRegs();
+    $("ttab1n").textContent = "(" + ALL.filter(r => (r.tryout || "tryout1") === "tryout1").length + ")";
+    $("ttab2n").textContent = "(" + ALL.filter(r => r.tryout === "tryout2").length + ")";
+    paintRegs();
   }catch(e){
     $("regsList").innerHTML = '<div class="empty">No se pudieron cargar los registros.</div>';
   }
 }
 
+let REG_TAB = "tryout2";
+function regTabList(){ return ALL.filter(r => (r.tryout || "tryout1") === REG_TAB); }
+function paintRegs(){
+  const list = regTabList();
+  $("sumTotal").textContent = list.length;
+  $("sumFotosSi").textContent = list.filter(r => r.autoriza_fotos).length;
+  $("sumFotosNo").textContent = list.filter(r => !r.autoriza_fotos).length;
+  const pos = {};
+  list.forEach(r => { pos[r.posicion] = (pos[r.posicion] || 0) + 1; });
+  const keys = Object.keys(pos).sort((a,b)=>pos[b]-pos[a]);
+  $("posList").innerHTML = keys.length
+    ? keys.map(k=>'<div class="posrow"><span>'+esc(k)+'</span><b>'+pos[k]+'</b></div>').join("")
+    : '<div class="empty">Todavía no hay registros en este tryout.</div>';
+  renderRegs();
+}
+function setRegTab(t){
+  REG_TAB = t;
+  $("ttab1").classList.toggle("on", t === "tryout1");
+  $("ttab2").classList.toggle("on", t === "tryout2");
+  paintRegs();
+}
 function renderRegs(){
   const q = ($("filterTxt").value || "").toLowerCase().trim();
-  const list = ALL.filter(r => !q || (r.nombre+" "+r.pueblo+" "+r.posicion).toLowerCase().includes(q));
+  const base = regTabList();
+  const list = base.filter(r => !q || (r.nombre+" "+r.pueblo+" "+r.posicion).toLowerCase().includes(q));
   if(!list.length){
-    $("regsList").innerHTML = '<div class="empty">' + (ALL.length ? "Sin resultados para esa búsqueda." : "Todavía no hay registros.") + '</div>';
+    $("regsList").innerHTML = '<div class="empty">' + (base.length ? "Sin resultados para esa búsqueda." : "Todavía no hay registros en este tryout.") + '</div>';
     return;
   }
   $("regsList").innerHTML = list.map(r =>

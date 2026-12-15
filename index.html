@@ -1234,7 +1234,7 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){navig
         var fecha = '';
         try{ fecha = new Date(n.created_at).toLocaleDateString('es-PR', {timeZone:'America/Puerto_Rico', day:'numeric', month:'long', year:'numeric'}); }catch(e){}
         var paras = String(n.texto || '').split(String.fromCharCode(10)).map(function(p){ return p.trim(); }).filter(function(p){ return p.length; }).map(function(p){ return '<p>' + escHtmlN(p) + '</p>'; }).join('');
-        NEWS[key] = {img: n.foto, alt: n.titulo, tag: 'Noticia', date: fecha, title: n.titulo, body: paras};
+        NEWS[key] = {img: n.foto, alt: n.titulo, tag: 'Noticia', date: fecha, title: n.titulo, body: paras, video: n.video || null};
         var art = document.createElement('article');
         art.className = 'news-card';
         art.setAttribute('data-news', key); art.setAttribute('tabindex', '0'); art.setAttribute('role', 'button');

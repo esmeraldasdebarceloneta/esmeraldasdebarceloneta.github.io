@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>Validación · Club Esmeralda</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--negro:#0B0B0D;--rojo:#C00532;--dorado:#D8B166;--gris:#A7A7B3;--linea:rgba(216,177,102,.25);--verde:#3FAE6A}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:radial-gradient(760px 420px at 50% -8%,rgba(63,174,106,.16),transparent 60%),var(--negro);color:#FAFAF8;font-family:Inter,system-ui,sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:26px 18px}
+.card{max-width:430px;width:100%;background:rgba(255,255,255,.045);border:1px solid var(--linea);border-radius:22px;padding:30px 26px;text-align:center}
+.card img.esc{width:74px;margin:0 auto 14px}
+.check{width:86px;height:86px;margin:6px auto 14px;border-radius:50%;background:rgba(63,174,106,.14);border:2px solid var(--verde);display:flex;align-items:center;justify-content:center}
+.check svg{width:44px;height:44px;stroke:var(--verde);fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+h1{font-family:Archivo;font-weight:900;font-size:1.5rem;letter-spacing:.02em}
+.estado{color:var(--verde);font-family:Archivo;font-weight:800;letter-spacing:.2em;font-size:.72rem;text-transform:uppercase;margin-top:4px}
+dl{margin:22px 0 6px;text-align:left}
+dl div{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px dashed rgba(255,255,255,.09)}
+dl div:last-child{border-bottom:none}
+dt{color:var(--gris);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;padding-top:2px}
+dd{font-weight:700;font-size:.94rem;text-align:right}
+.nota{color:var(--gris);font-size:.8rem;margin-top:16px}
+.pill{display:inline-block;background:rgba(63,174,106,.15);border:1px solid rgba(63,174,106,.55);color:#9fe8bb;font-weight:700;font-size:.78rem;padding:5px 13px;border-radius:99px}
+.bad .check{background:rgba(192,5,50,.13);border-color:var(--rojo)}
+.bad .check svg{stroke:#ff7d9c}
+.bad .estado{color:#ff7d9c}
+</style>
+</head>
+<body>
+<div class="card" id="card">
+  <img class="esc" src="assets/logo-escudo-transparente.png" alt="Escudo Esmeraldas de Barceloneta">
+  <div class="check" id="checkIcon"><svg viewBox="0 0 24 24"><path d="M4.5 12.5l5 5L19.5 7"/></svg></div>
+  <h1 id="titulo">TARJETA VÁLIDA</h1>
+  <p class="estado" id="estado">Membresía activa · Club Esmeralda</p>
+  <dl>
+    <div><dt>Miembro</dt><dd id="vNombre">—</dd></div>
+    <div><dt>Número</dt><dd id="vNumero">—</dd></div>
+    <div><dt>Tipo</dt><dd id="vTipo">—</dd></div>
+    <div><dt>Equipo</dt><dd>Esmeraldas de Barceloneta</dd></div>
+    <div><dt>Estado</dt><dd><span class="pill" id="vEstado">ACTIVA</span></dd></div>
+  </dl>
+  <p class="nota">Validación de demostración. En la versión oficial, esta página consulta el registro del Club en tiempo real: si la membresía no existe o fue cancelada, aquí se muestra como no válida.</p>
+</div>
+<script>
+var id=new URLSearchParams(location.search).get('id')||'';
+var miembros={'ESM-2027-0001':{nombre:'ÁNGEL RIVERA',tipo:'FUNDADOR'}};
+var m=miembros[id];
+if(m){
+  document.getElementById('vNombre').textContent=m.nombre;
+  document.getElementById('vNumero').textContent=id;
+  document.getElementById('vTipo').textContent=m.tipo;
+}else if(/^ESM-\d{4}-\d{4}$/.test(id)){
+  document.getElementById('vNombre').textContent='MIEMBRO DEL CLUB';
+  document.getElementById('vNumero').textContent=id;
+  document.getElementById('vTipo').textContent='MIEMBRO';
+}else{
+  document.getElementById('card').classList.add('bad');
+  document.getElementById('checkIcon').innerHTML='<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  document.getElementById('titulo').textContent='NO SE PUDO VALIDAR';
+  document.getElementById('estado').textContent='Este código no corresponde a una membresía';
+  document.getElementById('vNumero').textContent=id||'Sin código';
+  document.getElementById('vEstado').textContent='NO VÁLIDA';
+  document.getElementById('vEstado').style.background='rgba(192,5,50,.15)';
+  document.getElementById('vEstado').style.borderColor='rgba(192,5,50,.55)';
+  document.getElementById('vEstado').style.color='#ff9db4';
+}
+</script>
+</body>
+</html>

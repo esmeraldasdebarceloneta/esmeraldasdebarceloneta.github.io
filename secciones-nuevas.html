@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vista previa — Secciones nuevas | Esmeraldas de Barceloneta</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Vista previa de las secciones nuevas de Esmeraldas de Barceloneta: Historia, Preguntas frecuentes y Prensa y marca.">
+<link rel="icon" type="image/png" href="assets/favicon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --negro:#0B0B0D; --negro2:#111114; --negro3:#17171c;
+  --rojo:#C00532; --rojo2:#8f0325; --dorado:#D8B166; --dorado2:#f0d090;
+  --blanco:#f4f4f5; --gris:#a9a9b3;
+  --display: Impact, 'Arial Black', 'Franklin Gothic Heavy', 'Helvetica Neue', sans-serif;
+  --body: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--negro);color:var(--blanco);font-family:var(--body);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1140px;margin:0 auto;padding:0 1.4rem}
+.kicker{color:var(--dorado);font-weight:800;font-size:.78rem;letter-spacing:.34em;text-transform:uppercase}
+h1,h2,.display{font-family:var(--display);font-style:italic;text-transform:uppercase;line-height:.94;letter-spacing:.01em;font-weight:400}
+.rule{width:74px;height:5px;background:linear-gradient(90deg,var(--rojo),var(--dorado));transform:skewX(-18deg);margin:1rem 0 0}
+
+/* ============ NAV ============ */
+nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  padding:.9rem 1.4rem;transition:background .3s,border-color .3s,backdrop-filter .3s;border-bottom:1px solid transparent}
+nav.scrolled{background:rgba(11,11,13,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-color:rgba(216,177,102,.16)}
+.brand{display:flex;align-items:center;gap:.7rem}
+.brand img{height:46px;width:auto;filter:drop-shadow(0 4px 10px rgba(0,0,0,.6))}
+.brand b{font-family:var(--display);font-style:italic;font-size:1.02rem;letter-spacing:.06em;line-height:1}
+.brand b span{color:var(--dorado)}
+.navlinks{display:flex;gap:1.6rem;align-items:center}
+.navlinks a.nl{font-size:.8rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#d8d8de;position:relative;padding:.3rem 0}
+.navlinks a.nl::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--dorado);transition:width .25s}
+.navlinks a.nl:hover{color:#fff}.navlinks a.nl:hover::after{width:100%}
+.btn{display:inline-block;font-weight:800;font-size:.82rem;letter-spacing:.16em;text-transform:uppercase;
+  padding:.85rem 1.7rem;transform:skewX(-10deg);transition:transform .2s,box-shadow .2s,background .2s;cursor:pointer;border:0}
+.btn>span{display:inline-block;transform:skewX(10deg)}
+.btn-rojo{background:linear-gradient(135deg,var(--rojo),var(--rojo2));color:#fff;box-shadow:0 10px 28px rgba(192,5,50,.35)}
+.btn-rojo:hover{transform:skewX(-10deg) translateY(-2px);box-shadow:0 16px 34px rgba(192,5,50,.5)}
+.btn-ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
+.btn-ghost:hover{box-shadow:inset 0 0 0 2px var(--dorado);color:var(--dorado2)}
+.btn[disabled]{opacity:.55;cursor:default}
+.burger{display:none;background:none;border:0;cursor:pointer;padding:.5rem}
+.burger svg{width:30px;height:30px;stroke:#fff}
+@media(max-width:860px){
+  .navlinks{position:fixed;top:0;right:0;height:100dvh;width:min(86vw,344px);background:#141419;flex-direction:column;align-items:stretch;
+    padding:5.4rem 1.6rem 2rem;gap:0;transform:translateX(105%);transition:transform .32s ease;box-shadow:-24px 0 70px rgba(0,0,0,.7);
+    border-left:2px solid rgba(216,177,102,.55);z-index:55;overflow-y:auto}
+  .navlinks.open{transform:none}
+  .navlinks a.nl{font-size:1.14rem;font-weight:800;color:#fff;letter-spacing:.1em;padding:1.02rem .25rem;border-bottom:1px solid rgba(216,177,102,.16)}
+  .navlinks a.nl::after{display:none}
+  .navlinks .btn{margin-top:1.5rem;text-align:center}
+  .burger{display:block;z-index:60}
+}
+
+/* ============ HERO ============ */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;overflow:hidden;
+  padding:7.5rem 0 0;background:var(--negro)}
+.mega{position:absolute;top:9%;left:50%;transform:translateX(-50%);white-space:nowrap;font-family:var(--display);font-style:italic;
+  font-size:clamp(4rem,16vw,15rem);color:transparent;-webkit-text-stroke:1.5px rgba(216,177,102,.25);letter-spacing:.02em;
+  pointer-events:none;user-select:none;line-height:1;z-index:0}
+.hero-inner{position:relative;z-index:1;text-align:center;padding:0 1.4rem}
+.escudo-hero{width:min(56vw,340px);margin:0 auto 1.6rem;filter:drop-shadow(0 26px 55px rgba(192,5,50,.4)) drop-shadow(0 6px 18px rgba(0,0,0,.6));
+  animation:float 6s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.hero h1{font-size:clamp(2.7rem,13vw,6rem);margin:.9rem 0 .8rem}
+.hero h1>span{display:block}
+.hero h1 .hl{color:transparent;background:linear-gradient(100deg,var(--dorado2),var(--dorado) 55%,#9a7434);-webkit-background-clip:text;background-clip:text}
+.hero h1 .ol{color:transparent;-webkit-text-stroke:2px var(--dorado)}
+.hero .tag{color:var(--gris);font-size:clamp(1rem,2.4vw,1.2rem);max-width:640px;margin:0 auto 2rem;line-height:1.65}
+.cta-row{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+/* divisor dorado */
+.gold-div{margin:3.6rem auto 0;padding:0 1.4rem;display:flex;justify-content:center}
+.gold-div span{position:relative;display:block;width:min(440px,72%);height:2px;
+  background:linear-gradient(90deg,transparent,var(--dorado2) 28%,var(--dorado) 50%,var(--dorado2) 72%,transparent)}
+.gold-div span::before,.gold-div span::after{content:"";position:absolute;top:50%;width:9px;height:9px;
+  transform:translate(-50%,-50%) rotate(45deg);background:var(--dorado2);box-shadow:0 0 14px rgba(216,177,102,.85)}
+.gold-div span::before{left:50%}
+.gold-div span::after{left:calc(50% + 26px);width:6px;height:6px;opacity:.7}
+.gold-div span i{position:absolute;left:calc(50% - 26px);top:50%;width:6px;height:6px;
+  transform:translate(-50%,-50%) rotate(45deg);background:var(--dorado2);opacity:.7}
+
+/* ============ SECCIONES ============ */
+section.block{position:relative;padding:6.5rem 0}
+section.block.alt{background:linear-gradient(180deg,var(--negro) 0,var(--negro2) 18%,var(--negro2) 82%,var(--negro) 100%)}
+.sec-head{margin-bottom:3rem}
+.sec-head h2{font-size:clamp(2.1rem,6vw,3.6rem);margin-top:.7rem}
+.sec-head h2 em{font-style:italic;color:var(--dorado)}
+.sec-head p{color:var(--gris);margin-top:1rem;max-width:640px;line-height:1.7}
+
+/* pilares identidad */
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.pillar{background:var(--negro3);border:1px solid rgba(216,177,102,.16);padding:2rem 1.6rem;position:relative;overflow:hidden;
+  transition:transform .25s,border-color .25s,box-shadow .25s}
+.pillar::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--rojo),var(--dorado))}
+.pillar:hover{transform:translateY(-6px);border-color:rgba(216,177,102,.45);box-shadow:0 20px 44px rgba(0,0,0,.5)}
+.pillar svg{width:44px;height:44px;stroke:var(--dorado);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;margin-bottom:1.1rem}
+.pillar h3{font-family:var(--display);font-style:italic;font-size:1.35rem;letter-spacing:.05em;margin-bottom:.6rem;text-transform:uppercase}
+.pillar p{color:var(--gris);font-size:.95rem;line-height:1.65}
+.ident-split{display:grid;grid-template-columns:.9fr 1.1fr;gap:3rem;align-items:center;margin-top:3.5rem}
+.ident-split img{width:min(64vw,300px);margin:0 auto;filter:drop-shadow(0 18px 40px rgba(0,0,0,.6))}
+.ident-split .txt p{color:#cfcfd6;line-height:1.8;margin-bottom:1.1rem}
+.ident-split .txt p b{color:var(--dorado2)}
+@media(max-width:860px){.pillars{grid-template-columns:1fr}.ident-split{grid-template-columns:1fr;gap:2rem}}
+
+/* tarjetas equipo / calendario */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.card{background:var(--negro3);border:1px solid rgba(255,255,255,.08);padding:0;overflow:hidden;position:relative;
+  transition:transform .25s,border-color .25s,box-shadow .25s}
+.card:hover{transform:translateY(-6px);border-color:rgba(216,177,102,.4);box-shadow:0 20px 44px rgba(0,0,0,.5)}
+.card .jersey{font-family:var(--display);font-style:italic;font-size:5.2rem;line-height:1;color:transparent;
+  -webkit-text-stroke:1.5px rgba(216,177,102,.5);padding:1.6rem 1.6rem 0}
+.card .cbody{padding:1rem 1.6rem 1.8rem}
+.card h3{font-family:var(--display);font-style:italic;font-size:1.4rem;letter-spacing:.05em;text-transform:uppercase;margin-bottom:.5rem}
+.card p{color:var(--gris);font-size:.93rem;line-height:1.65;margin-bottom:1rem}
+.tag{display:inline-block;font-size:.7rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--dorado);
+  border:1px solid rgba(216,177,102,.45);padding:.42rem .9rem;transform:skewX(-10deg)}
+.tag>span{display:inline-block;transform:skewX(10deg)}
+@media(max-width:860px){.cards{grid-template-columns:1fr}}
+
+/* noticias */
+.news-video{width:100%;border-radius:12px;background:#000;display:block;margin-bottom:1rem}
+.nmodal-video{width:100%;max-height:62svh;background:#000;display:block}
+.nmodal.has-video{backdrop-filter:none;-webkit-backdrop-filter:none}
+.news-car{overflow:hidden}
+.news-track{display:flex;gap:1.1rem;transition:transform .6s cubic-bezier(.22,.61,.36,1)}
+#noticias .news-card{flex:0 0 100%}
+@media(min-width:700px){#noticias .news-card{flex-basis:calc((100% - 1.1rem)/2)}}
+@media(min-width:1024px){#noticias .news-card{flex-basis:calc((100% - 2.2rem)/3)}}
+.news-nav{display:flex;align-items:center;justify-content:center;gap:1rem;margin-top:1.4rem}
+.news-arrow{width:42px;height:42px;border-radius:50%;border:1px solid rgba(216,177,102,.45);background:transparent;color:var(--dorado);display:none;align-items:center;justify-content:center;cursor:pointer;transition:.25s;padding:0}
+.news-arrow:hover{background:rgba(216,177,102,.12)}
+.news-arrow svg{width:18px;height:18px}
+@media(min-width:700px){.news-arrow{display:flex}}
+.news-dots{display:flex;gap:.45rem}
+.news-dot{width:8px;height:8px;border-radius:50%;border:none;background:rgba(255,255,255,.25);cursor:pointer;padding:0;transition:.25s}
+.news-dot.on{background:var(--dorado);transform:scale(1.25)}
+.news-card{background:var(--negro3);border:1px solid rgba(255,255,255,.08);overflow:hidden;cursor:pointer;
+  transition:transform .25s,border-color .25s,box-shadow .25s}
+.news-card:hover{transform:translateY(-6px);border-color:rgba(216,177,102,.4);box-shadow:0 20px 44px rgba(0,0,0,.5)}
+.news-card:focus-visible{outline:2px solid var(--dorado2);outline-offset:3px}
+.news-photo{aspect-ratio:4/3;overflow:hidden;background:#101013}
+.news-photo>img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+.news-photo--brand{display:flex;align-items:center;justify-content:center;background-image:url(assets/patron-olas.jpg);background-size:cover;background-position:center}
+.news-photo--brand>img{width:36%;height:auto;object-fit:contain}
+.news-teaser{padding:1.3rem 1.4rem 1.5rem}
+.news-teaser h3{font-family:var(--display);font-style:italic;font-size:1.25rem;letter-spacing:.04em;text-transform:uppercase;line-height:1.25;margin-bottom:1rem}
+.news-more{display:inline-flex;align-items:center;gap:.45rem;color:var(--dorado2);font-size:.78rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase}
+.news-more svg{width:14px;height:14px}
+.news-meta{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:1rem}
+.news-date{color:var(--dorado);font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.nmodal{position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;padding:1.1rem;
+  background:rgba(0,0,0,.74);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  opacity:0;pointer-events:none;transition:opacity .35s}
+.nmodal.open{opacity:1;pointer-events:auto}
+.nmodal-card{position:relative;width:min(680px,100%);max-height:92svh;overflow:auto;background:#0d0d0f;
+  border:1px solid rgba(216,177,102,.45);
+  transform:translateY(26px) scale(.98);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.nmodal.open .nmodal-card{transform:none}
+.nmodal-img{width:100%;max-height:330px;object-fit:cover;object-position:top center;display:block}
+.nmodal-body{padding:1.6rem 1.7rem 1.9rem}
+.nmodal-body h3{font-family:var(--display);font-style:italic;font-size:1.6rem;letter-spacing:.04em;text-transform:uppercase;line-height:1.2;margin-bottom:.9rem}
+.nmodal-text p{color:var(--gris);font-size:.97rem;line-height:1.7;margin-bottom:.9rem}
+.news-exp-head{color:var(--blanco);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.8rem;margin-top:1.2rem}
+.news-details{list-style:none}
+.news-details li{display:flex;align-items:center;gap:.6rem;color:var(--gris);font-size:.95rem;line-height:1.5;padding:.42rem 0;border-top:1px solid rgba(255,255,255,.06)}
+.news-details svg{width:17px;height:17px;color:var(--dorado2);flex:0 0 auto}
+.nmodal-text img{width:100%;display:block;margin-top:1.1rem;border:1px solid rgba(255,255,255,.08)}
+.news-exp{list-style:none}
+.news-exp li{color:var(--gris);font-size:.93rem;line-height:1.5;padding:.34rem 0 .34rem 1.1rem;position:relative;border-top:1px solid rgba(255,255,255,.06)}
+.news-exp li::before{content:"";position:absolute;left:0;top:.82rem;width:6px;height:6px;background:var(--dorado);transform:rotate(45deg)}
+
+/* tienda */
+.drop-banner{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin:0 0 1.6rem;
+  background:linear-gradient(100deg,var(--rojo2),var(--rojo));border:1px solid rgba(216,177,102,.45);
+  padding:1rem 1.4rem;transform:skewX(-4deg)}
+.drop-banner span{font-family:var(--display);font-style:italic;letter-spacing:.12em;color:#fff;text-transform:uppercase}
+.drop-banner b{font-family:var(--display);font-style:italic;letter-spacing:.1em;color:var(--dorado2);text-transform:uppercase;white-space:nowrap}
+.shop-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem}
+.prod{background:#0d0d0f;border:1px solid rgba(255,255,255,.08);overflow:hidden;
+  transition:transform .25s,border-color .25s,box-shadow .25s}
+.prod:hover{transform:translateY(-6px);border-color:rgba(216,177,102,.55);box-shadow:0 18px 40px rgba(0,0,0,.5)}
+.pj{aspect-ratio:4/4.4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.15rem;position:relative;overflow:hidden}
+.pj-name{font-family:var(--display);font-style:italic;letter-spacing:.35em;text-indent:.35em;font-size:.95rem;text-transform:uppercase}
+.pj-num{font-family:var(--display);font-style:italic;font-size:5rem;line-height:1}
+.pj-mono{width:50px;margin-top:.5rem}
+.pj-negro{background:radial-gradient(circle at 50% 28%,#1e1e24,#050506);color:var(--dorado)}
+/* foto de producto con vista frente/espalda */
+.pphoto{position:relative;overflow:hidden;background:#101013}
+.pphoto-main{display:block;width:100%;aspect-ratio:4/4.4;object-fit:cover}
+.pview{position:absolute;left:.7rem;bottom:.7rem;display:flex;gap:.45rem;z-index:2}
+.pv{font-size:.66rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:rgba(0,0,0,.55);
+  border:1px solid rgba(255,255,255,.28);padding:.42rem .8rem;cursor:pointer}
+.pv.on{background:var(--rojo);border-color:var(--rojo)}
+.pj.photo{display:block;padding:0;background:#101013}
+.pj.photo .pj-name,.pj.photo .pj-num{display:none}
+.pj.photo .pj-mono{width:100%;height:100%;object-fit:cover;margin:0;display:block}
+#pmView{position:static;display:none;margin:.8rem 0 0}
+#pmView.show{display:flex}
+.pj-negro .pj-num{color:transparent;-webkit-text-stroke:2px var(--dorado)}
+.pj-rojo{background:radial-gradient(circle at 50% 28%,#e0113f,#7a0318);color:#fff}
+.pj-rojo .pj-num{color:transparent;-webkit-text-stroke:2px #fff}
+.pj-blanco{background:radial-gradient(circle at 50% 28%,#ffffff,#c6c6c6);color:#111}
+.pj-blanco .pj-num{color:transparent;-webkit-text-stroke:2px #111}
+.pj-dorado{background:radial-gradient(circle at 50% 28%,#f0d189,#93712f);color:#111}
+.pj-dorado .pj-num{color:transparent;-webkit-text-stroke:2px #111}
+.prod-body{padding:1.1rem 1.2rem 1.3rem;border-top:1px solid rgba(255,255,255,.07)}
+.prod-body h3{font-size:1.2rem;margin:0 0 .2rem}
+.prod-body p{color:var(--gris);margin:0 0 .9rem;font-size:.92rem}
+.prod-foot{display:flex;flex-direction:column;align-items:stretch;gap:.75rem}
+.coming{align-self:flex-start;font-size:.72rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--dorado2);
+  border:1px solid rgba(216,177,102,.5);padding:.4rem .7rem;white-space:nowrap}
+.price{align-self:flex-start;font-family:var(--display);font-style:italic;font-size:1.55rem;color:#fff;letter-spacing:.02em}
+.mini-btn{display:block;text-align:center;border:1px solid rgba(216,177,102,.55);padding:.75rem .5rem;cursor:pointer;
+  font-family:var(--display);font-style:italic;font-size:1.05rem;letter-spacing:.08em;text-transform:uppercase;color:var(--dorado2);
+  transition:background .2s,transform .15s}
+.mini-btn:hover{background:rgba(216,177,102,.12)}
+.mini-btn:active{transform:scale(.98)}
+.shop-note{text-align:center;color:var(--gris);margin-top:1.8rem}
+.shop-note a{color:var(--dorado2)}
+/* toggle tienda */
+.shop-toggle{width:100%;display:flex;align-items:center;justify-content:space-between;gap:1rem;cursor:pointer;
+  background:linear-gradient(120deg,rgba(192,5,50,.16),rgba(216,177,102,.07));
+  border:1px solid rgba(255,255,255,.12);padding:1.3rem 1.5rem;color:#fff;text-align:left;font:inherit;
+  transition:border-color .3s,box-shadow .3s}
+.shop-toggle:hover{border-color:rgba(216,177,102,.55);box-shadow:0 12px 32px rgba(0,0,0,.45)}
+.shop-toggle .kicker{display:block;color:var(--dorado2);font-size:.75rem;font-weight:800;letter-spacing:.3em;text-transform:uppercase;margin-bottom:.45rem}
+.st-title{display:block;font-family:var(--display);font-style:italic;font-size:clamp(1.7rem,5vw,2.6rem);text-transform:uppercase;letter-spacing:.02em;line-height:1}
+.st-title .hl{color:transparent;background:linear-gradient(100deg,var(--dorado2),var(--dorado) 55%,#9a7434);-webkit-background-clip:text;background-clip:text;padding-right:.18em;margin-right:-.18em}
+.st-icon{flex:0 0 auto;width:52px;height:52px;border:1px solid rgba(216,177,102,.55);display:flex;align-items:center;justify-content:center;
+  color:var(--dorado2);transition:transform .45s cubic-bezier(.6,0,.2,1.4),background .3s}
+.st-icon svg{width:22px;height:22px}
+.shop-toggle[aria-expanded="true"] .st-icon{transform:rotate(135deg);background:rgba(192,5,50,.3)}
+.tienda-body{max-height:0;overflow:hidden;opacity:0;transform:translateY(-8px);
+  transition:max-height .7s ease,opacity .5s ease,transform .5s ease,margin .4s}
+.tienda-body.open{max-height:2600px;opacity:1;transform:none;margin-top:1.6rem}
+@media(max-width:1020px){.shop-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.shop-grid{grid-template-columns:1fr}.drop-banner{flex-direction:column;text-align:center;transform:none}}
+.prod{cursor:pointer}
+/* modal de producto */
+.pmodal{position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;padding:1.1rem;
+  background:rgba(0,0,0,.74);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  opacity:0;pointer-events:none;transition:opacity .35s}
+.pmodal.open{opacity:1;pointer-events:auto}
+.pmodal-card{position:relative;width:min(880px,100%);max-height:92svh;overflow:auto;background:#0d0d0f;
+  border:1px solid rgba(216,177,102,.45);display:grid;grid-template-columns:1fr 1fr;
+  transform:translateY(26px) scale(.98);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.pmodal.open .pmodal-card{transform:none}
+.pmodal-x{position:absolute;top:.7rem;right:.7rem;z-index:50;width:42px;height:42px;border:1px solid rgba(255,255,255,.3);
+  background:rgba(0,0,0,.55);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.pmodal-x svg{width:18px;height:18px}
+.pmodal-x:hover{border-color:var(--dorado2);color:var(--dorado2)}
+.pmodal .pj{aspect-ratio:auto;min-height:340px}
+.pmodal-body{padding:1.7rem 1.7rem 1.9rem}
+.pmodal-body h3{font-size:1.7rem;margin:0 0 .25rem}
+.pmodal-body .pm-desc{color:var(--gris);margin:0;font-size:.95rem}
+.pmodal-body .pm-price{font-family:var(--display);font-style:italic;font-size:1.7rem;color:#fff;margin:.35rem 0 0}
+.opt-label{font-size:.72rem;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:var(--dorado2);margin:1.3rem 0 .65rem}
+.swatches{display:flex;gap:.65rem;flex-wrap:wrap}
+.swatch{width:44px;height:44px;border-radius:50%;border:2px solid rgba(255,255,255,.22);cursor:pointer;padding:0;
+  transition:transform .2s,border-color .2s,box-shadow .2s}
+.swatch:hover{transform:scale(1.08)}
+.swatch.sel{border-color:var(--dorado2);transform:scale(1.14);box-shadow:0 0 0 3px rgba(216,177,102,.28)}
+.sizes{display:flex;gap:.6rem;flex-wrap:wrap}
+.size{min-width:54px;padding:.62rem .8rem;border:1px solid rgba(255,255,255,.24);background:transparent;color:#fff;
+  font-family:var(--display);font-style:italic;font-size:1rem;letter-spacing:.06em;cursor:pointer;transition:background .2s,border-color .2s,transform .15s}
+.size:hover{border-color:var(--dorado2)}
+.size.sel{background:var(--rojo);border-color:var(--rojo);transform:translateY(-2px)}
+.pm-summary{margin:1.3rem 0 0;color:var(--gris);font-size:.92rem}
+.pm-summary b{color:#fff}
+.pm-foot{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:1.1rem;flex-wrap:wrap}
+@media(max-width:720px){.pmodal-card{grid-template-columns:1fr}.pmodal .pj{min-height:250px}}
+
+/* orden de tienda */
+.qty-row{display:flex;align-items:center;gap:.7rem}
+.qty-btn{width:44px;height:44px;border:1px solid rgba(255,255,255,.24);background:transparent;color:#fff;font-size:1.3rem;line-height:1;cursor:pointer}
+.qty-btn:hover{border-color:var(--dorado2)}
+.qty-val{min-width:44px;text-align:center;font-family:var(--display);font-style:italic;font-size:1.25rem}
+.pm-order{display:none;margin-top:1.4rem;border-top:1px dashed rgba(216,177,102,.3);padding-top:1.2rem}
+.pm-order.show{display:block}
+.pm-order h4{font-family:var(--display);font-style:italic;text-transform:uppercase;font-size:1.2rem;margin:0 0 .3rem}
+.pm-order .ord-sub{color:var(--gris);font-size:.9rem;margin:0 0 1rem;line-height:1.55}
+.ord-fields{display:grid;gap:.9rem}
+.hp{position:absolute;left:-9999px;top:auto;width:1px;height:1px;opacity:0}
+.pm-receipt{display:none;margin-top:1.4rem;background:#fff;color:#1b1b1b;border-radius:6px;box-shadow:0 14px 34px rgba(0,0,0,.45);padding:1.6rem 1.5rem 1.5rem}
+.pm-receipt.show{display:block}
+.pm-receipt .rc-k{font-size:.7rem;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:#0b6b3a;text-align:center}
+.pm-receipt .rc-num{font-family:var(--display);font-style:italic;font-size:2.2rem;margin:.25rem 0 .7rem;color:#111;text-align:center}
+.pm-receipt .rc-row{display:flex;justify-content:space-between;gap:1rem;padding:.48rem 0;border-bottom:1px dashed #c9c9c9;font-size:.93rem;color:#1b1b1b}
+.pm-receipt .rc-row span{color:#6d6d6d}
+.pm-receipt .rc-note{color:#555;font-size:.88rem;line-height:1.55;margin:.95rem 0 0;text-align:center}
+.pm-receipt .rc-dep{margin:.9rem 0 0;font-size:.92rem;font-weight:800;text-align:center;color:#111;border:1.5px dashed #9a9a9a;padding:.6rem .5rem;line-height:1.45}
+#printReceipt{display:none}
+@media print{@page{size:80mm auto;margin:0}html,body{background:#fff!important}body>*{display:none!important}#printReceipt{display:block!important;background:#fff!important;color:#000;font-family:Georgia,serif;width:74mm;margin:0 auto;padding:5mm 3mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#printReceipt h2{margin:0 0 2px;font-size:17px;text-align:center}#printReceipt .pr-sub{color:#444;font-size:11px;margin-bottom:10px;text-align:center;border-bottom:2px dashed #999;padding-bottom:8px}
+#printReceipt table{width:100%;border-collapse:collapse}
+#printReceipt td{border-bottom:1px solid #bbb;padding:5px 2px;font-size:11.5px}
+#printReceipt td:first-child{color:#444;width:38%}
+#printReceipt .pr-dep{margin-top:10px;font-size:11.5px;font-weight:bold;text-align:center;border:1.5px dashed #888;padding:7px 5px;line-height:1.45}
+#printReceipt .pr-note{margin-top:10px;font-size:10.5px;color:#333;line-height:1.5;text-align:center}}
+
+/* registro tryout */
+.reg-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:1.2rem;align-items:stretch}
+.reg-info{background:var(--negro3);border:1px solid rgba(216,177,102,.16);padding:2.2rem}
+.reg-info h3{font-family:var(--display);font-style:italic;font-size:1.6rem;text-transform:uppercase;margin-bottom:1rem}
+.reg-info p{color:var(--gris);line-height:1.75}
+.reg-facts{display:grid;gap:.7rem;margin:1.3rem 0}
+.reg-fact{display:flex;gap:.75rem;align-items:flex-start;background:rgba(255,255,255,.03);border:1px solid rgba(216,177,102,.14);padding:.85rem 1rem}
+.reg-fact svg{width:20px;height:20px;stroke:var(--dorado);fill:none;stroke-width:1.9;flex:none;margin-top:.1rem}
+.reg-fact b{display:block;color:#fff;font-size:.92rem}
+.reg-fact span{color:var(--gris);font-size:.88rem;line-height:1.45}
+.reg-privacy{font-size:.9rem}
+.reg-card{background:linear-gradient(180deg,var(--negro3),var(--negro2));border:1px solid rgba(216,177,102,.22);padding:2.2rem;box-shadow:0 24px 55px rgba(0,0,0,.35)}
+.reg-form{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.field{display:grid;gap:.42rem}
+.field.full{grid-column:1/-1}
+.field label{font-size:.74rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--dorado2)}
+.field input,.field select{width:100%;background:#0d0d10;border:1.5px solid rgba(216,177,102,.22);color:var(--blanco);padding:.88rem 1rem;font:inherit;font-size:.96rem;outline:none}
+.field input:focus,.field select:focus{border-color:var(--dorado)}
+.field select option{background:#111114;color:var(--blanco)}
+.reg-actions{grid-column:1/-1;display:grid;gap:.75rem}
+.reg-msg{display:none;border:1px solid rgba(216,177,102,.35);background:rgba(216,177,102,.08);color:#f7e7bd;padding:.9rem 1rem;line-height:1.55;font-size:.93rem}
+.reg-msg.show{display:block}
+.reg-msg.err{border-color:rgba(232,38,74,.55);background:rgba(192,5,50,.12);color:#ffd9e2}
+.reg-note{color:var(--gris);font-size:.84rem;line-height:1.55}
+@media(max-width:860px){.reg-grid{grid-template-columns:1fr}.reg-form{grid-template-columns:1fr}.reg-card,.reg-info{padding:1.5rem}}
+
+/* transmisiones en vivo */
+.live-band{background:radial-gradient(720px 300px at 50% 0%,rgba(192,5,50,.16),transparent),var(--negro2);border-top:1px solid rgba(216,177,102,.14);border-bottom:1px solid rgba(216,177,102,.14)}
+.live-frame{position:relative;max-width:880px;margin:2rem auto 0;aspect-ratio:16/9;background:linear-gradient(140deg,#17171c,#0d0d10 60%);border:1px solid rgba(216,177,102,.25);box-shadow:0 30px 70px rgba(0,0,0,.5);overflow:hidden;display:flex;align-items:center;justify-content:center}
+.live-frame::before{content:"";position:absolute;inset:0;background:url("assets/patron-olas.jpg") center/cover;opacity:.12;pointer-events:none}
+.live-badge{position:absolute;top:1rem;left:1rem;display:inline-flex;align-items:center;gap:.5rem;background:rgba(192,5,50,.92);color:#fff;font-weight:800;font-size:.72rem;letter-spacing:.22em;padding:.45rem .8rem;text-transform:uppercase;z-index:2}
+.live-dot{width:9px;height:9px;border-radius:50%;background:#fff;animation:livePulse 1.6s ease-in-out infinite}
+@keyframes livePulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.72)}}
+.live-center{position:relative;text-align:center;padding:1rem;z-index:1}
+.live-play{width:92px;height:92px;margin:0 auto 1.1rem;border-radius:50%;border:2px solid rgba(216,177,102,.65);background:rgba(192,5,50,.18);display:flex;align-items:center;justify-content:center}
+.live-play svg{width:38px;height:38px;fill:var(--dorado2);margin-left:5px}
+.live-center h3{font-family:var(--display);font-style:italic;text-transform:uppercase;font-size:clamp(1.5rem,4vw,2.3rem)}
+.live-center p{color:var(--gris);margin-top:.5rem;line-height:1.6}
+.live-meta{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;max-width:880px;margin:1.2rem auto 0}
+.live-chip{flex:1 1 240px;background:var(--negro3);border:1px solid rgba(216,177,102,.16);padding:1.1rem 1.2rem;display:flex;gap:.8rem;align-items:flex-start}
+.live-chip svg{width:22px;height:22px;stroke:var(--dorado);fill:none;stroke-width:1.9;flex:none;margin-top:.15rem}
+.live-chip b{display:block;color:#fff;font-size:.95rem}
+.live-chip span{color:var(--gris);font-size:.88rem;line-height:1.5}
+@media(prefers-reduced-motion:reduce){.live-dot{animation:none}}
+
+/* auspiciadores (marquee) */
+.spon-band{background:radial-gradient(700px 220px at 50% 0%,rgba(216,177,102,.08),transparent),var(--negro);border-top:1px solid rgba(216,177,102,.16);border-bottom:1px solid rgba(216,177,102,.16);padding:3.4rem 0}
+.spon-head{text-align:center}
+.spon-head .rule{margin-left:auto;margin-right:auto}
+.spon-head p{color:var(--gris);margin-top:1rem}
+.spon-marquee{margin:1.8rem auto 0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.spon-mtrack{display:flex;width:max-content;will-change:transform}
+.spon-half{display:flex;gap:18px;padding-right:18px;flex:0 0 auto}
+.spon-card{height:96px;width:250px;flex:0 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.35rem;background:linear-gradient(160deg,var(--negro3),var(--negro2));border:1.5px dashed rgba(216,177,102,.45);box-sizing:border-box;padding:12px 16px;text-align:center}
+.spon-card svg{width:22px;height:22px;stroke:var(--dorado);fill:none;stroke-width:1.8}
+.spon-card img{max-width:84%;max-height:64px;object-fit:contain}
+.spon-card.logo{background:#fff;border-style:solid;border-color:rgba(216,177,102,.6);overflow:hidden}
+.spon-card.logo img{max-width:88%;max-height:78px}
+.spon-card.logo img.lg{max-width:none;max-height:none;position:relative;flex:0 0 auto}
+.spon-card.logo img.lg-arc{width:106px}
+.spon-card.logo img.lg-coco{width:81px;left:3px;top:5px}
+.spon-card.logo img.lg-mega{width:66px}
+.spon-card.logo img.lg-modelo{width:124px}
+.spon-card.logo img.lg-muni{width:65px}
+.spon-card.logo img.lg-bravada{width:93px;left:-3px;top:3px}
+.spon-card.logo img.lg-dewars{width:92px}
+.spon-card.logo img.lg-gallo{width:168px;top:12px}
+.spon-card.logo img.lg-cuervo{width:120px}
+.spon-card.logo img.lg-grafik{width:142px}
+.spon-card b{font-family:var(--display);font-style:italic;text-transform:uppercase;letter-spacing:.08em;font-size:1.02rem;color:#fff;font-weight:400}
+.spon-card span{font-size:.68rem;font-weight:800;letter-spacing:.26em;text-transform:uppercase;color:var(--dorado)}
+.spon-mtrack.paused{animation-play-state:paused}
+.spon-cta{text-align:center;margin-top:1.5rem;color:var(--gris);font-size:.95rem}
+.spon-cta a{color:var(--dorado2);font-weight:800}
+@media(max-width:639px){.spon-card{height:88px;width:205px}}
+
+
+/* boletos */
+.ticket-panel{position:relative;background:linear-gradient(120deg,var(--rojo2),var(--rojo) 60%,#a3042b);
+  transform:skewY(-1.5deg);padding:4.2rem 2rem;overflow:hidden;text-align:center;
+  box-shadow:0 30px 70px rgba(192,5,50,.35)}
+.ticket-panel::before{content:"";position:absolute;inset:0;background:url("assets/patron-olas.jpg") center/cover;opacity:.1;pointer-events:none}
+.ticket-panel>*{position:relative}
+.ticket-panel h2{font-size:clamp(2.4rem,7vw,4.4rem);color:#fff}
+.ticket-panel p{color:#ffd9e2;max-width:560px;margin:1.1rem auto 2rem;line-height:1.7}
+.btn-oro{background:linear-gradient(135deg,var(--dorado2),var(--dorado));color:#221806}
+.btn-oro:hover{transform:skewX(-10deg) translateY(-2px);box-shadow:0 14px 30px rgba(0,0,0,.35)}
+
+/* contacto */
+.contact-box{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;align-items:stretch}
+.contact-info{background:var(--negro3);border:1px solid rgba(216,177,102,.16);padding:2.6rem}
+.contact-info h3{font-family:var(--display);font-style:italic;font-size:1.6rem;text-transform:uppercase;margin-bottom:1rem}
+.contact-info p{color:var(--gris);line-height:1.75}
+.contact-escudo{display:flex;align-items:center;justify-content:center;background:radial-gradient(420px 300px at 50% 50%,rgba(192,5,50,.22),transparent 70%)}
+.contact-escudo img{width:min(52vw,260px);filter:drop-shadow(0 20px 45px rgba(0,0,0,.65))}
+@media(max-width:860px){.contact-box{grid-template-columns:1fr}}
+
+/* footer */
+footer{border-top:1px solid rgba(216,177,102,.16);padding:3rem 0 2.2rem;background:#08080a;text-align:center}
+footer .fbrand{display:flex;align-items:center;justify-content:center;gap:.7rem;margin-bottom:1rem}
+footer .fbrand img{height:40px;width:auto}
+footer .fbrand b{font-family:var(--display);font-style:italic;letter-spacing:.06em}
+footer small{color:#77777f;display:block;margin-top:.4rem;line-height:1.7}
+.arcredit{display:flex;align-items:center;justify-content:center;gap:.55rem;margin-top:1.4rem;color:#8a8a93;font-size:.8rem;letter-spacing:.08em}
+.arcredit img{height:20px;width:auto}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.escudo-hero{animation:none}html{scroll-behavior:auto}}
+/* pulido visual 2026-12-20: hover en tarjetas, zoom de tienda, divisores de olas */
+@media(hover:hover){
+.card:hover{transform:translateY(-5px);border-color:rgba(216,177,102,.4);box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.prod:hover{transform:translateY(-5px);box-shadow:0 20px 44px rgba(0,0,0,.5)}
+}
+.pphoto-main{transition:transform .6s ease}
+.prod:hover .pphoto-main,.prod:focus-visible .pphoto-main{transform:scale(1.06)}
+.wave-div{height:54px;background-image:url(assets/patron-olas.jpg);background-size:640px auto;background-position:center;opacity:.1;-webkit-mask-image:linear-gradient(180deg,transparent,#000 30%,#000 70%,transparent);mask-image:linear-gradient(180deg,transparent,#000 30%,#000 70%,transparent)}
+@media(prefers-reduced-motion:reduce){.pphoto-main{transition:none}}
+
+
+/* ===== VISTA PREVIA: secciones nuevas ===== */
+.tl{position:relative;max-width:760px;margin:2.6rem auto 0;padding-left:2rem}
+.tl:before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:2px;background:linear-gradient(180deg,var(--dorado),rgba(192,5,50,.55),rgba(216,177,102,.15))}
+.tl-item{position:relative;padding:0 0 2rem}
+.tl-item:last-child{padding-bottom:0}
+.tl-item:before{content:"";position:absolute;left:-2rem;top:5px;width:20px;height:20px;margin-left:0;border-radius:50%;background:#0B0B0D;border:2px solid var(--dorado);box-shadow:0 0 0 4px rgba(216,177,102,.15)}
+.tl-year{font-family:Archivo,sans-serif;font-weight:800;font-size:.78rem;letter-spacing:.24em;color:var(--dorado)}
+.tl-item h3{font-family:Archivo,sans-serif;font-size:1.28rem;margin:.3rem 0 .4rem;color:#FAFAF8}
+.tl-item p{color:#C9C9D1;line-height:1.65;max-width:60ch}
+.faq{max-width:820px;margin:2.4rem auto 0;display:flex;flex-direction:column;gap:.7rem}
+.faq details{background:var(--negro3);border:1px solid rgba(255,255,255,.09);border-radius:14px;overflow:hidden}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.05rem 1.25rem;font-family:Archivo,sans-serif;font-weight:700;font-size:1.02rem;color:#FAFAF8}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";font-size:1.5rem;font-weight:400;color:var(--dorado);line-height:1;transition:transform .3s ease}
+.faq details[open ] summary:after{transform:rotate(45deg)}
+.faq .fans{padding:0 1.25rem 1.15rem;color:#C9C9D1;line-height:1.65}
+.faq .fans a{color:var(--dorado2)}
+.press-grid{display:grid;gap:1.1rem;margin-top:2.4rem}
+@media(min-width:760px){.press-grid{grid-template-columns:repeat(3,1fr)}}
+.press-card{background:var(--negro3);border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:1.6rem 1.4rem;text-align:center}
+.press-card img{height:110px;max-width:80%;object-fit:contain;margin-bottom:1rem}
+.press-card h3{font-family:Archivo,sans-serif;font-size:1.05rem;color:#FAFAF8;margin-bottom:.35rem}
+.press-card p{color:#9a9aa5;font-size:.9rem;margin-bottom:1.1rem}
+.swatches{display:flex;flex-direction:column;gap:.55rem;text-align:left;margin-bottom:1.1rem}
+.swatch{display:flex;align-items:center;gap:.7rem;font-size:.88rem;color:#C9C9D1}
+.swatch i{width:34px;height:34px;border-radius:9px;border:1px solid rgba(255,255,255,.18);flex:0 0 auto}
+.swatch b{color:#FAFAF8;font-family:Archivo,sans-serif;letter-spacing:.04em}
+.press-contact{max-width:820px;margin:1.6rem auto 0;text-align:center;color:#C9C9D1;line-height:1.7}
+.press-contact a{color:var(--dorado2)}
+.pv-banner{position:sticky;top:0;z-index:60;background:linear-gradient(90deg,#C00532,#8f0425);color:#fff;text-align:center;font-family:Archivo,sans-serif;font-weight:800;letter-spacing:.22em;font-size:.72rem;padding:.6rem 1rem;text-transform:uppercase}
+</style>
+</head>
+<body>
+<div class="pv-banner">Vista previa — secciones nuevas (no es la p&aacute;gina oficial)</div>
+
+<section class="block" id="historia">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="kicker">Historia</p>
+      <h2>Una franquicia <em>que nace grande</em></h2>
+      <div class="rule"></div>
+      <p>El camino de las Esmeraldas de Barceloneta, paso a paso.</p>
+    </div>
+    <div class="tl">
+      <div class="tl-item rv"><span class="tl-year">2026</span><h3>Nace el proyecto</h3><p>Se organiza la franquicia de Barceloneta para competir en la Liga Puertorrique&ntilde;a de Baloncesto Femenino, con una misi&oacute;n clara: car&aacute;cter, disciplina y un pueblo que respalda.</p></div>
+      <div class="tl-item rv"><span class="tl-year">Octubre 2026</span><h3>Se suma Deyaneira P&eacute;rez</h3><p>La organizaci&oacute;n anuncia a Deyaneira P&eacute;rez como Directora de Enlace y Desarrollo, fortaleciendo el trabajo con la comunidad y las jugadoras.</p></div>
+      <div class="tl-item rv"><span class="tl-year">2026</span><h3>Cl&iacute;nica en Toa Alta</h3><p>El equipo sale de la cancha y llega a la comunidad con una cl&iacute;nica de baloncesto para j&oacute;venes en Toa Alta.</p></div>
+      <div class="tl-item rv"><span class="tl-year">Diciembre 2026</span><h3>Tryouts rumbo al 2027</h3><p>Dos tryouts en el Auditorio Sixto Escobar reunieron el talento que formar&aacute; la plantilla de la primera temporada.</p></div>
+      <div class="tl-item rv"><span class="tl-year">2027</span><h3>Primera temporada</h3><p>Lo que viene: el debut oficial de las Esmeraldas en la LBPF, defendiendo los colores de Barceloneta.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="wave-div" aria-hidden="true"></div>
+
+<section class="block alt" id="preguntas">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="kicker">Preguntas frecuentes</p>
+      <h2>Lo que todos <em>preguntan</em></h2>
+      <div class="rule"></div>
+      <p>Respuestas r&aacute;pidas para la fanaticada, la prensa y los auspiciadores.</p>
+    </div>
+    <div class="faq">
+      <details><summary>&iquest;D&oacute;nde juegan las Esmeraldas de locales?</summary><div class="fans">Nuestra casa es el <b>Auditorio Sixto Escobar</b>, en Barceloneta. Aqu&iacute; se celebran los juegos locales, las pr&aacute;cticas y los tryouts del equipo.</div></details>
+      <details><summary>&iquest;Cu&aacute;ndo empieza la temporada?</summary><div class="fans">La temporada 2027 de la Liga Puertorrique&ntilde;a de Baloncesto Femenino. El calendario oficial se publicar&aacute; en la secci&oacute;n <b>Calendario</b> de esta p&aacute;gina en cuanto la liga lo confirme.</div></details>
+      <details><summary>&iquest;Cu&aacute;nto cuestan los boletos?</summary><div class="fans">Los precios se anunciar&aacute;n junto con el calendario oficial. La boleter&iacute;a en l&iacute;nea ya est&aacute; en preparaci&oacute;n en esta misma p&aacute;gina.</div></details>
+      <details><summary>&iquest;D&oacute;nde compro la mercanc&iacute;a oficial?</summary><div class="fans">En la <b>Tienda</b> de esta p&aacute;gina: Dry Fit, Windbreaker y Hoodie oficiales de las Esmeraldas. Toda orden requiere un dep&oacute;sito del 50%.</div></details>
+      <details><summary>&iquest;C&oacute;mo puedo auspiciar al equipo?</summary><div class="fans">Escr&iacute;benos a <a href="mailto:esmeraldasbtaLBPF@gmail.com">esmeraldasbtaLBPF@gmail.com</a> o llama al (787) 204-7054 / (939) 249-8536 y con gusto te presentamos las opciones de auspicio.</div></details>
+      <details><summary>&iquest;C&oacute;mo me entero de las noticias y los juegos?</summary><div class="fans">En la secci&oacute;n <b>Noticias</b> de esta p&aacute;gina y en las redes sociales del equipo, donde publicamos resultados, actividades y anuncios.</div></details>
+    </div>
+  </div>
+</section>
+
+<div class="wave-div" aria-hidden="true"></div>
+
+<section class="block" id="prensa">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="kicker">Prensa y marca</p>
+      <h2>Recursos <em>oficiales</em></h2>
+      <div class="rule"></div>
+      <p>La identidad oficial de las Esmeraldas para prensa, medios y auspiciadores.</p>
+    </div>
+    <div class="press-grid">
+      <div class="press-card rv"><img loading="lazy" src="assets/logo-escudo-transparente.png" alt="Escudo oficial de las Esmeraldas de Barceloneta"><h3>Escudo oficial</h3><p>PNG con fondo transparente, listo para publicaciones y dise&ntilde;os.</p><a class="btn btn-oro" href="assets/logo-escudo-transparente.png" download><span>Descargar</span></a></div>
+      <div class="press-card rv"><img loading="lazy" src="assets/logo-e-transparente.png" alt="Monograma E de las Esmeraldas de Barceloneta"><h3>Monograma E</h3><p>La versi&oacute;n corta del escudo, ideal para espacios peque&ntilde;os y redes.</p><a class="btn btn-oro" href="assets/logo-e-transparente.png" download><span>Descargar</span></a></div>
+      <div class="press-card rv"><h3>Colores oficiales</h3><div class="swatches"><span class="swatch"><i style="background:#0B0B0D"></i><span><b>Negro</b> · #0B0B0D</span></span><span class="swatch"><i style="background:#C00532"></i><span><b>Rojo</b> · #C00532</span></span><span class="swatch"><i style="background:#D8B166"></i><span><b>Dorado</b> · #D8B166</span></span></div><p>La paleta oficial del equipo en todas sus piezas.</p></div>
+    </div>
+    <p class="press-contact rv">Para entrevistas, cobertura y auspicios: <a href="mailto:esmeraldasbtaLBPF@gmail.com">esmeraldasbtaLBPF@gmail.com</a> · (787) 204-7054 · (939) 249-8536</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fbrand">
+      <img loading="lazy" decoding="async" src="assets/logo-e-transparente.png" alt="Monograma E Esmeraldas">
+      <b>ESMERALDAS DE BARCELONETA</b>
+    </div>
+    <small>Baloncesto femenino &middot; Barceloneta, Puerto Rico<br>&copy; 2026 Esmeraldas de Barceloneta. Todos los derechos reservados.</small>
+    <div class="arcredit"><span>Dise&ntilde;o web por</span><img loading="lazy" decoding="async" src="assets/ar-creative-web-logo-claro.png" alt="AR Creative Web"></div>
+  </div>
+</footer>
+<script>
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}) },{threshold:.12});
+document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+</script>
+</body>
+</html>
